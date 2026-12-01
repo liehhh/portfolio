@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
-import { profile, site, themes } from '@/content/portfolio';
+import { Courier_Prime } from 'next/font/google';
+import { profile, site } from '@/content/portfolio';
 import { siteUrl } from '@/lib/site';
 import './globals.css';
 
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
-const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' });
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains', display: 'swap' });
+const courier = Courier_Prime({ subsets: ['latin', 'latin-ext'], weight: ['400', '700'], style: ['normal', 'italic'], variable: '--font-courier', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
@@ -32,23 +30,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ECEBE7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0F0F0E' },
-  ],
+  themeColor: '#2a2430',
 };
 
-// Applies the saved theme before first paint (no flash). Keep in sync with ThemeButton.
-const themeScript = `try{var t=localStorage.getItem('theme');if(${JSON.stringify(themes)}.indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}`;
+// Restores the saved train on/off setting before first paint. Keep in sync with Layouts.tsx.
+const themeScript = `try{var s=JSON.parse(localStorage.getItem('beka-layout'));if(s&&s.train===false)document.documentElement.dataset.train='off'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="Paper" className={`${archivo.variable} ${instrument.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" data-train="on" className={courier.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
-        </noscript>
       </head>
       <body>{children}</body>
     </html>

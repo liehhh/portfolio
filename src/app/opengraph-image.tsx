@@ -10,9 +10,9 @@ export default function OpengraphImage() {
   const [first, last] = profile.name.toUpperCase().split(' ');
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#ECEBE7', color: '#0D0D0C', padding: 56 }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#c8becc', color: '#0f0d10', padding: 56 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', fontSize: 20, textTransform: 'uppercase' }}>
-          <div style={{ display: 'flex', background: '#0D0D0C', color: '#ECEBE7', fontSize: 34, fontWeight: 900, padding: '10px 14px', letterSpacing: -1 }}>
+          <div style={{ display: 'flex', background: '#0f0d10', color: '#c8becc', fontSize: 34, fontWeight: 900, padding: '10px 14px', letterSpacing: -1 }}>
             {profile.initials}®
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           <span>{first}</span>
           <span>{last}</span>
         </div>
-        <div style={{ display: 'flex', height: 18, background: '#0D0D0C', marginTop: 28 }} />
+        <div style={{ display: 'flex', height: 18, background: '#0f0d10', marginTop: 28 }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 18, fontSize: 24, textTransform: 'uppercase' }}>
           <span>Full-stack developer &amp; AI engineer</span>
           <span>{projects.map((p) => p.title).join(' · ')}</span>

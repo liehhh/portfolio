@@ -23,6 +23,13 @@ export type Figure =
   | { type: 'stats'; caption: string; items: { value: string; label: string }[]; footnote?: string }
   | { type: 'list'; caption: string; items: { label: string; detail: string }[] };
 
+/** Real project media in /public/projects — shown in the work preview and the project detail gallery. */
+export interface Media {
+  type: 'image' | 'video';
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   no: string;
@@ -31,6 +38,8 @@ export interface Project {
   sub: string;
   /** One-line product descriptor. */
   kind: string;
+  /** One line shown on the work card. */
+  blurb: string;
   discipline: string;
   platform: 'Desktop' | 'Web' | 'Mobile' | 'Service';
   /** Compact stack shown in the index. */
@@ -48,6 +57,7 @@ export interface Project {
   /** Shown in the detail view when there is no public link to offer. */
   statusNote?: string;
   links: ExternalLink[];
+  media?: Media[];
   featured?: {
     code: string;
     blurb: string;
@@ -90,6 +100,7 @@ export const profile: Profile = {
     'Full-stack developer & AI engineer in Tbilisi. I build web, mobile and desktop apps — with a focus on conversational AI and real-time voice interfaces.',
   email: 'bnachkebia27@gmail.com',
   linkedin: 'https://www.linkedin.com/in/beka-natchkebia/',
+  github: 'https://github.com/liehhh',
 };
 
 export const site = {
@@ -135,6 +146,7 @@ export const projects: Project[] = [
     title: 'Incident Scope Agent',
     sub: 'blast radius',
     kind: 'AI incident investigation agent',
+    blurb: "An AI agent that scopes the blast radius of production incidents — evidence-backed, built and owned end to end at eToro.",
     discipline: 'AI · Production ops',
     platform: 'Service',
     stack: 'Node.js / Claude / MCP',
@@ -160,6 +172,7 @@ export const projects: Project[] = [
     status: 'Internal tool',
     statusNote: 'Proprietary — no public source code or live demo.',
     links: [],
+    media: [{ type: 'image', src: '/projects/incident-scope.png', alt: 'Incident Scope Agent logo: concentric rings radiating from a central point' }],
     featured: {
       code: 'F01',
       blurb: 'Two real P2 incidents scoped — evidence-backed blast radius, built and owned end to end…',
@@ -195,6 +208,7 @@ export const projects: Project[] = [
     title: 'Echo',
     sub: 'voice tutor',
     kind: 'AI desktop tutor',
+    blurb: "A desktop AI tutor that explains concepts by talking, reading your screen and drawing on a live whiteboard.",
     discipline: 'AI · Desktop',
     platform: 'Desktop',
     stack: 'Electron / Claude / Deepgram',
@@ -213,6 +227,7 @@ export const projects: Project[] = [
     focus:
       'Streaming pipelines, asynchronous orchestration, latency, cancellation, multimodal interfaces and conversational state. Voice runs as a streaming speech-to-text → language model → text-to-speech pipeline with interruption handling.',
     technologies: ['Electron', 'React', 'TypeScript', 'Node.js', 'Claude API', 'Deepgram', 'Excalidraw', 'Vercel'],
+    media: [{ type: 'video', src: '/projects/echo-demo.mp4', alt: 'Echo demo: the AI tutor talking through a concept with a live whiteboard' }],
     links: [
       {
         label: 'Download for Windows',
@@ -262,6 +277,7 @@ export const projects: Project[] = [
     title: 'InterviewerAI',
     sub: 'interviews',
     kind: 'AI interview simulator',
+    blurb: "Voice-based interview practice: paste a job description, get a tailored live interview and a structured assessment.",
     discipline: 'AI · Full-stack',
     platform: 'Web',
     stack: 'Next.js / AWS Lambda / Gemini',
@@ -279,6 +295,7 @@ export const projects: Project[] = [
     ],
     technologies: ['TypeScript', 'Next.js', 'React', 'Node.js', 'Express', 'AWS Amplify', 'Lambda', 'DynamoDB', 'Gemini API', 'Zod'],
     context: 'A personal project also used by colleagues. A production Lighthouse run recorded 100 Performance · 95 Accessibility · 100 Best Practices · 100 SEO.',
+    media: [{ type: 'image', src: '/projects/interviewerai-1.jpg', alt: 'InterviewerAI screenshot' }],
     links: [{ label: 'Live demo', href: 'https://main.d7m3rdqgkutlt.amplifyapp.com/', kind: 'demo', note: 'AWS Amplify' }],
     featured: {
       code: 'F03',
@@ -317,6 +334,7 @@ export const projects: Project[] = [
     title: 'Memoire',
     sub: 'map diary',
     kind: 'Map-based photo app',
+    blurb: "A map-based photo diary: drop pins, attach photos, shipped through to TestFlight.",
     discipline: 'Mobile · Full-stack',
     platform: 'Mobile',
     stack: 'React Native / Expo / Supabase',
@@ -339,6 +357,11 @@ export const projects: Project[] = [
     status: 'On TestFlight',
     statusNote: 'Distributed through TestFlight',
     links: [],
+    media: [
+      { type: 'image', src: '/projects/memoire-1.png', alt: 'Memoire screenshot 1' },
+      { type: 'image', src: '/projects/memoire-2.png', alt: 'Memoire screenshot 2' },
+      { type: 'image', src: '/projects/memoire-3.png', alt: 'Memoire screenshot 3' },
+    ],
     featured: {
       code: 'F04',
       blurb: 'Pins, photos and live sync — shipped through to TestFlight…',
@@ -372,6 +395,7 @@ export const projects: Project[] = [
     title: 'Swipe',
     sub: 'events',
     kind: 'Event discovery app',
+    blurb: "Swipe through events in Tbilisi — built in 24 hours, top 15 of ~150 teams.",
     discipline: 'Mobile · Hackathon',
     platform: 'Mobile',
     stack: 'React Native / InstantDB / Anthropic',
@@ -383,25 +407,7 @@ export const projects: Project[] = [
     ],
     technologies: ['React Native', 'InstantDB', 'Anthropic API'],
     links: [],
-  },
-  {
-    slug: 'yuzu',
-    no: '06',
-    title: 'Yuzu',
-    sub: 'music social',
-    kind: 'Social music discovery',
-    discipline: 'Mobile',
-    platform: 'Mobile',
-    stack: 'React Native / Last.fm / InstantDB',
-    summary:
-      'A mobile music app combining listening activity, friends and recommendations, wrapped in a Y2K-inspired interface.',
-    contributions: [
-      'Integrated Last.fm authentication and listening data.',
-      'Added Spotify search, friend requests and social discovery.',
-      'Organised the experience into Home, Friends, Picks and Settings.',
-    ],
-    technologies: ['React Native', 'Last.fm API', 'InstantDB', 'Spotify search'],
-    links: [],
+    media: [{ type: 'video', src: '/projects/swipe-demo.mp4', alt: 'Swipe demo: swiping through events in Tbilisi' }],
   },
 ];
 
@@ -455,12 +461,6 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    when: '≈ 3 years',
-    org: 'Independent & team projects',
-    role: 'Full-stack & AI developer',
-    tag: 'Web · Mobile · Desktop',
-  },
-  {
     when: '2023 — 2027',
     org: 'Business & Technology Univ.',
     role: 'BSc Information Technology',
@@ -474,11 +474,9 @@ export const marquee = {
 };
 
 export const contact = {
-  lede: 'Interested in full-stack and AI application engineering — conversational interfaces, real-time voice systems, developer tools and reliable cloud applications. Reach me by email or on LinkedIn.',
+  lede: 'Interested in backend / full-stack and AI application engineering — conversational interfaces, real-time voice systems, developer tools and reliable cloud applications. Reach me by email or on LinkedIn.',
 };
 
-export const themes = ['Paper', 'Concrete', 'Ink'] as const;
-export type Theme = (typeof themes)[number];
 
 /** Contact links shown in the footer grid: socials first, then the public project destinations. */
 export function contactLinks(): ExternalLink[] {
