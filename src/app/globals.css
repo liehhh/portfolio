@@ -439,7 +439,7 @@ kbd {
 .fig-aside { font-size: 13px; }
 .fig-stats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
 .fig-stats div { border: 1px solid #6f6474; padding: 6px 8px; }
-.fig-stats dd { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.1; }
+.fig-stats dd { margin: 0; overflow-wrap: anywhere; font-size: 22px; font-weight: 700; line-height: 1.1; }
 .fig-stats dt { font-size: 12px; color: #4a4050; }
 .fig-icon { margin: 0; display: flex; align-items: center; gap: 12px; }
 .fig-icon img { width: 96px; height: 96px; border-radius: 22%; border: 1px solid #6f6474; display: block; }

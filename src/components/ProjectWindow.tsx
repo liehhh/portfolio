@@ -40,6 +40,24 @@ function ZoomRects({ from, to }: { from: Rect; to: Rect }) {
   );
 }
 
+// Inline cross-links in project copy: [label](project:slug) opens that project's window.
+function RichText({ text, onNavigate }: { text: string; onNavigate: (slug: string) => void }) {
+  const parts = text.split(/(\[[^\]]+\]\(project:[a-z0-9-]+\))/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\(project:([a-z0-9-]+)\)$/.exec(part);
+        if (!m) return part;
+        return (
+          <a key={i} href={`#/work/${m[2]}`} onClick={(e) => { e.preventDefault(); onNavigate(m[2]); }}>
+            {m[1]}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
 function MediaItem({ m, lead, onEnlarge }: { m: Media; lead?: boolean; onEnlarge: (m: Media) => void }) {
   if (m.type === 'image') {
     return (
@@ -148,10 +166,11 @@ interface Props {
   active: boolean;
   onFocus: () => void;
   onClose: () => void;
+  onNavigate: (slug: string, from: Rect) => void;
   origin: Rect | null;
 }
 
-export default function ProjectWindow({ project, index, z, active, onFocus, onClose, origin }: Props) {
+export default function ProjectWindow({ project, index, z, active, onFocus, onClose, onNavigate, origin }: Props) {
   const win = useRef<HTMLDivElement>(null);
   const drag = useRef<{ dx: number; dy: number } | null>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
@@ -165,6 +184,10 @@ export default function ProjectWindow({ project, index, z, active, onFocus, onCl
   const lead = project.media?.[0];
   const rest = project.media?.slice(1) ?? [];
   const f = project.featured;
+  const go = (slug: string) => {
+    const r = win.current?.getBoundingClientRect();
+    onNavigate(slug, { x: r?.left ?? 0, y: r?.top ?? 0, w: r?.width ?? 0, h: r?.height ?? 0 });
+  };
 
   // measure, then place: centred, each new window a little lower and to the right
   useLayoutEffect(() => {
@@ -271,9 +294,9 @@ export default function ProjectWindow({ project, index, z, active, onFocus, onCl
                 {project.org && <> · built at {project.org}</>}
                 {project.status && <> · {project.status}</>}
               </div>
-              <p>{project.summary}</p>
-              {project.focus && <p>{project.focus}</p>}
-              {project.context && <p className="muted">{project.context}</p>}
+              <p><RichText text={project.summary} onNavigate={go} /></p>
+              {project.focus && <p><RichText text={project.focus} onNavigate={go} /></p>}
+              {project.context && <p className="muted"><RichText text={project.context} onNavigate={go} /></p>}
               {f && (
                 <dl className="win-dl">
                   <dt>Role</dt>
@@ -285,7 +308,7 @@ export default function ProjectWindow({ project, index, z, active, onFocus, onCl
               <div className="lbl">What I built:</div>
               <ul className="win-list">
                 {project.contributions.map((h) => (
-                  <li key={h}>{h}</li>
+                  <li key={h}><RichText text={h} onNavigate={go} /></li>
                 ))}
               </ul>
               {f && <Figures figs={f.figures} />}

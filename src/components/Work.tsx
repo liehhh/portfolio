@@ -17,6 +17,11 @@ export default function Work() {
     setOpen((list) => [...list.filter((w) => w.i !== i), { i, origin }]);
   }
 
+  const openBySlug = useCallback((slug: string, origin: Rect) => {
+    const i = projects.findIndex((p) => p.slug === slug);
+    if (i >= 0) setOpen((list) => [...list.filter((w) => w.i !== i), { i, origin }]);
+  }, []);
+
   const focus = useCallback((i: number) => {
     setOpen((list) => {
       const w = list.find((x) => x.i === i);
@@ -85,6 +90,7 @@ export default function Work() {
           active={z === open.length - 1}
           onFocus={() => focus(w.i)}
           onClose={() => close(w.i)}
+          onNavigate={openBySlug}
         />
       ))}
     </section>
